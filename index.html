@@ -1,364 +1,410 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Даниил Ющенко — Видеограф и Видеомонтажёр</title>
+  <title>Даниил Ющенко — Портфолио видеографа и видеомонтажёра</title>
   <meta name="description" content="Портфолио Даниила Ющенко: видеограф и видеомонтажёр полного цикла в Москве. Съёмка на Panasonic S5 IIX (6K), монтаж и цветокоррекция в DaVinci Resolve и Premiere Pro." />
   <meta property="og:title" content="Даниил Ющенко — Видеограф и Видеомонтажёр" />
   <meta property="og:description" content="Полный цикл видеопроизводства: от сценария и съёмки на Panasonic S5 IIX до монтажа, цветокоррекции и саунд-дизайна." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/thumbs/bosfor-2024.jpg" />
-  <meta name="theme-color" content="#070709" />
+  <meta name="theme-color" content="#090909" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <div class="film-grain" aria-hidden="true"></div>
-
-  <!-- Navigation -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="На главную">
-        <span class="rec-dot" aria-hidden="true"></span>
-        <span class="brand-name">ДАНИИЛ ЮЩЕНКО</span>
-      </a>
-
-      <nav class="main-nav" aria-label="Основная навигация">
-        <a href="#works">Работы</a>
-        <a href="#experience">Опыт</a>
-        <a href="#gear">Оборудование</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="https://t.me/sad_yuha" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-accent">
-          <span>Telegram</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+  <!-- Sticky Top Navbar (VitePress / Suplaka style) -->
+  <header class="vp-nav" id="top">
+    <div class="vp-nav-inner">
+      <div class="vp-nav-brand-wrap">
+        <a href="#top" class="vp-brand">
+          <span class="vp-brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </span>
+          <span class="vp-brand-title">Даниил Ющенко</span>
         </a>
-        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
-          <span></span><span></span>
-        </button>
+      </div>
+
+      <div class="vp-nav-content">
+        <div class="vp-nav-links">
+          <a href="#about">Обо мне</a>
+          <a href="#works">Работы</a>
+          <a href="#experience">Опыт</a>
+          <a href="#gear">Оборудование</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+
+        <div class="vp-nav-actions">
+          <button type="button" class="vp-theme-toggle" id="themeToggleBtn" aria-label="Переключить тему" title="Переключить светлую / тёмную тему">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <a href="https://t.me/sad_yuha" target="_blank" rel="noopener noreferrer" class="ss-cta-btn">
+            <span>Telegram</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </a>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#works" class="mobile-nav-link">Работы</a>
-      <a href="#experience" class="mobile-nav-link">Опыт</a>
-      <a href="#gear" class="mobile-nav-link">Оборудование и навыки</a>
-      <a href="#contacts" class="mobile-nav-link">Контакты</a>
-      <a href="https://t.me/sad_yuha" target="_blank" rel="noopener noreferrer" class="btn btn-accent mobile-cta">Написать в Telegram</a>
+    <!-- Mobile / Tablet Local Nav ("Разделы" + "На этой странице") -->
+    <div class="vp-local-nav" id="localNav">
+      <button type="button" class="vp-local-btn" id="sidebarToggleBtn" aria-expanded="false" aria-controls="sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Разделы</span>
+      </button>
+
+      <div class="vp-outline-dropdown-wrap">
+        <button type="button" class="vp-local-btn" id="outlineToggleBtn" aria-expanded="false">
+          <span>На этой странице</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div class="vp-outline-popover" id="outlinePopover" hidden>
+          <a href="#about">Обо мне и шоурил</a>
+          <a href="#works">Портфолио</a>
+          <a href="#shorts">Вертикальные ролики</a>
+          <a href="#experience">Опыт работы</a>
+          <a href="#gear">Оборудование</a>
+          <a href="#skills">Навыки и стек</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="status-pill">
-            <span class="rec-dot" aria-hidden="true"></span>
-            <span>REC · МОСКВА · ГОТОВ К КОМАНДИРОВКАМ</span>
-          </div>
+  <!-- Sidebar Backdrop (mobile) -->
+  <div class="vp-backdrop" id="sidebarBackdrop" hidden></div>
 
-          <h1 class="hero-title">
-            ВИДЕОГРАФ<br />
-            <span class="text-gradient">&amp; МОНТАЖЁР</span>
-          </h1>
+  <!-- 3-Column Documentation Layout -->
+  <div class="vp-layout">
+    <!-- Left Sidebar -->
+    <aside class="vp-sidebar" id="sidebar" aria-label="Разделы портфолио">
+      <div class="vp-sidebar-group">
+        <div class="vp-sidebar-title">Профиль</div>
+        <a href="#about" class="vp-sidebar-link active" data-section="about">Обо мне и шоурил</a>
+        <a href="#experience" class="vp-sidebar-link" data-section="experience">Опыт работы</a>
+        <a href="#gear" class="vp-sidebar-link" data-section="gear">Оборудование</a>
+        <a href="#skills" class="vp-sidebar-link" data-section="skills">Навыки и стек</a>
+        <a href="#contacts" class="vp-sidebar-link" data-section="contacts">Контакты</a>
+      </div>
 
-          <p class="hero-lead">
-            Полный цикл производства видеоконтента — от идеи и сценария до съёмки на собственное оборудование, динамичного монтажа, цветокоррекции и саунд-дизайна.
+      <div class="vp-sidebar-group">
+        <div class="vp-sidebar-title">Портфолио</div>
+        <button type="button" class="vp-sidebar-link vp-sidebar-filter" data-filter="all">
+          <span>Все работы</span>
+          <span class="vp-sidebar-count">12</span>
+        </button>
+        <button type="button" class="vp-sidebar-link vp-sidebar-filter" data-filter="films">
+          <span>Отчётные фильмы</span>
+          <span class="vp-sidebar-count">1</span>
+        </button>
+        <button type="button" class="vp-sidebar-link vp-sidebar-filter" data-filter="promo">
+          <span>Промо и агитация</span>
+          <span class="vp-sidebar-count">2</span>
+        </button>
+        <button type="button" class="vp-sidebar-link vp-sidebar-filter" data-filter="reportage">
+          <span>Репортажная съёмка</span>
+          <span class="vp-sidebar-count">2</span>
+        </button>
+        <button type="button" class="vp-sidebar-link vp-sidebar-filter" data-filter="sport">
+          <span>Спорт и события</span>
+          <span class="vp-sidebar-count">4</span>
+        </button>
+        <button type="button" class="vp-sidebar-link vp-sidebar-filter" data-filter="realestate">
+          <span>Недвижимость</span>
+          <span class="vp-sidebar-count">3</span>
+        </button>
+        <a href="#shorts" class="vp-sidebar-link" data-section="shorts">
+          <span>Вертикальные / Reels</span>
+          <span class="vp-sidebar-count">4</span>
+        </a>
+      </div>
+
+      <div class="vp-sidebar-footer">
+        <button type="button" class="ss-sidebar-reel-btn" id="sidebarShowreelBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          <span>Смотреть шоурил</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Document Column -->
+    <main class="vp-main">
+      <article class="vp-doc">
+        <!-- Section: About & Summary Cards -->
+        <section id="about" class="doc-section">
+          <div class="doc-eyebrow">Портфолио · Видеопродакшн</div>
+          <h1>Даниил Ющенко — Видеограф и видеомонтажёр</h1>
+
+          <p class="doc-lead">
+            Видеограф и монтажёр с опытом работы в корпоративном секторе и масштабных студенческих проектах. Закрываю <strong>полный цикл производства</strong>: от идеи и сценария до съёмки на собственное оборудование, монтажа, цветокоррекции в <strong>DaVinci Resolve</strong> и саунд-дизайна.
           </p>
 
-          <div class="hero-cta">
-            <button type="button" class="btn btn-primary" id="openShowreelBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-              <span>Смотреть шоурил</span>
-            </button>
-            <a href="#works" class="btn btn-ghost">Смотреть работы</a>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="metric">
-              <span class="metric-val">6K FULL FRAME</span>
-              <span class="metric-lbl">Panasonic S5 IIX + Sigma Art</span>
+          <!-- Signature 3-card grid (ss-grid-3 from suplaka-faq) -->
+          <div class="ss-grid-3">
+            <div class="ss-info-card">
+              <span class="ss-tag">Локация</span>
+              <h4>Москва · Выезды</h4>
+              <p>Полная занятость или проектные съёмки. Готов к командировкам по РФ и за рубеж.</p>
             </div>
-            <div class="metric">
-              <span class="metric-val">FULL CYCLE</span>
-              <span class="metric-lbl">Съёмка · Монтаж · Цвет · Звук</span>
+            <div class="ss-info-card">
+              <span class="ss-tag">Комплект</span>
+              <h4>Panasonic S5 IIX 6K</h4>
+              <p>Full Frame + Sigma 24–70mm f/2.8 Art, свет Ulanzi и петличные системы.</p>
             </div>
-            <div class="metric">
-              <span class="metric-val">15+ КЕЙСОВ</span>
-              <span class="metric-lbl">Корпоратив · Спорт · Промо</span>
+            <div class="ss-info-card is-best ss-card-interactive" id="openShowreelCard" role="button" tabindex="0" aria-label="Открыть шоурил Даниила Ющенко">
+              <span class="ss-tag is-best">Шоурил ▸</span>
+              <h4>Смотреть шоурил</h4>
+              <p>Подборка лучших кадров, динамичного монтажа и цветокоррекции.</p>
             </div>
           </div>
-        </div>
 
-        <!-- Featured Showreel Frame -->
-        <div class="hero-reel reveal">
-          <button type="button" class="showreel-card" id="showreelCardBtn" aria-label="Открыть шоурил Даниила Ющенко">
-            <img src="assets/thumbs/bosfor-2024.jpg" alt="Превью шоурила Даниила Ющенко" class="showreel-bg" />
-            <div class="showreel-overlay"></div>
-
-            <!-- Viewfinder HUD corners -->
-            <span class="vf-corner vf-tl" aria-hidden="true"></span>
-            <span class="vf-corner vf-tr" aria-hidden="true"></span>
-            <span class="vf-corner vf-bl" aria-hidden="true"></span>
-            <span class="vf-corner vf-br" aria-hidden="true"></span>
-
-            <div class="showreel-hud-top">
-              <span class="hud-tag"><span class="rec-dot"></span> SHOWREEL</span>
-              <span class="hud-meta">DAVINCI RESOLVE · 24FPS</span>
-            </div>
-
-            <div class="showreel-play">
-              <div class="play-ring">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          <!-- Featured Showreel Preview Banner -->
+          <div class="ss-reel-banner" id="showreelBannerBtn" role="button" tabindex="0" aria-label="Запустить шоурил">
+            <img src="assets/thumbs/bosfor-2024.jpg" alt="Превью шоурила Даниила Ющенко" class="ss-reel-img" />
+            <div class="ss-reel-scrim"></div>
+            <div class="ss-reel-content">
+              <div class="ss-reel-play" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
               </div>
-              <span class="play-caption">ЗАПУСТИТЬ ШОУРИЛ</span>
+              <div class="ss-reel-text">
+                <span class="ss-tag is-best">SHOWREEL · FULL CYCLE</span>
+                <strong>Запустить шоурил Даниила Ющенко</strong>
+                <span>Съёмка · Монтаж · Цветокоррекция · Саунд-дизайн</span>
+              </div>
             </div>
-
-            <div class="showreel-hud-bottom">
-              <span>ДАНИИЛ ЮЩЕНКО</span>
-              <span>S5 IIX · 24-70MM F/2.8</span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portfolio / Selected Works -->
-    <section class="section" id="works">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">01 / ПОРТФОЛИО</span>
-            <h2 class="section-title">Избранные работы</h2>
           </div>
-          <p class="section-sub">
-            Нажми на любую карточку, чтобы посмотреть видео прямо здесь или перейти к оригиналу.
+        </section>
+
+        <!-- Section: Portfolio Works -->
+        <section id="works" class="doc-section">
+          <h2>
+            Портфолио работ
+            <a class="header-anchor" href="#works" aria-label="Скопировать ссылку на раздел Портфолио">#</a>
+          </h2>
+
+          <p>
+            Нажми на любую карточку, чтобы открыть описание задачи и перейти к просмотру ролика. Фильтры ниже переключают категории:
           </p>
-        </div>
 
-        <!-- Category Filters -->
-        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Фильтр проектов по категориям"></div>
+          <!-- Category Filter Pills -->
+          <div class="ss-filter-bar" id="filterBar" role="tablist" aria-label="Фильтр по категориям"></div>
 
-        <!-- Main Video Grid -->
-        <div class="projects-grid" id="projectsGrid"></div>
+          <!-- 2-column Video Grid -->
+          <div class="ss-works-grid" id="projectsGrid"></div>
+        </section>
 
-        <!-- Short-form / Reels Sub-strip -->
-        <div class="reels-block" id="reelsBlock">
-          <div class="reels-head">
-            <span class="eyebrow">SHORT-FORM · ВЕРТИКАЛЬНЫЕ РОЛИКИ</span>
-            <p class="reels-note">Динамичные вертикальные ролики для соцсетей (VK Клипы и Instagram Reels).</p>
-          </div>
-          <div class="reels-grid" id="reelsGrid"></div>
-        </div>
-      </div>
-    </section>
+        <!-- Section: Short-form / Reels -->
+        <section id="shorts" class="doc-section">
+          <h2>
+            Вертикальные ролики и Reels
+            <a class="header-anchor" href="#shorts" aria-label="Скопировать ссылку на раздел Вертикальные ролики">#</a>
+          </h2>
 
-    <!-- Experience Section -->
-    <section class="section section-alt" id="experience">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">02 / ОПЫТ РАБОТЫ</span>
-            <h2 class="section-title">Продакшн и проекты</h2>
-          </div>
-          <p class="section-sub">
-            Работаю в режиме многозадачности, соблюдаю жёсткие дедлайны и умею передавать атмосферу события через кадр.
+          <p>
+            Короткие динамичные форматы 9:16 для социальных сетей — VK Клипы и Instagram Reels.
           </p>
-        </div>
 
-        <div class="experience-grid">
-          <article class="exp-card reveal">
-            <div class="exp-meta">
-              <span class="exp-period">2025</span>
-              <span class="exp-badge">Полная занятость · Офис / Выезды</span>
+          <div class="ss-grid-2" id="reelsGrid"></div>
+        </section>
+
+        <!-- Section: Experience -->
+        <section id="experience" class="doc-section">
+          <h2>
+            Опыт работы
+            <a class="header-anchor" href="#experience" aria-label="Скопировать ссылку на раздел Опыт работы">#</a>
+          </h2>
+
+          <div class="ss-exp-stack">
+            <div class="ss-info-card ss-exp-card">
+              <div class="ss-exp-head">
+                <div>
+                  <span class="ss-tag is-best">2025 · Полная занятость</span>
+                  <h3>Видеооператор / Видеомонтажёр</h3>
+                  <p class="ss-exp-org">Крупная компания · офис / разъездной характер</p>
+                </div>
+              </div>
+              <ul class="ss-doc-list">
+                <li><strong>Видеосъёмка мероприятий:</strong> репортажная съёмка внешних и внутренних событий (конференции, корпоративы, деловые встречи).</li>
+                <li><strong>Постпродакшн:</strong> монтаж отчётных, имиджевых и промо-роликов по техническому заданию заказчика.</li>
+                <li><strong>Контент для отделов:</strong> видеоматериалы для рекламного отдела, соцсетей, корпоративного портала и общих собраний.</li>
+                <li><strong>Командная работа:</strong> взаимодействие в команде операторов и с корреспондентами, координация съёмочного процесса.</li>
+                <li><strong>Результат:</strong> стабильное обеспечение компании качественным видеоконтентом в сжатые сроки и творческая реализация проектов.</li>
+              </ul>
             </div>
-            <h3 class="exp-role">Видеооператор / Видеомонтажёр</h3>
-            <p class="exp-org">Крупная компания (корпоративный сектор)</p>
-            <ul class="exp-list">
-              <li><strong>Видеосъёмка мероприятий:</strong> репортажная съёмка внешних и внутренних событий — конференции, корпоративы, деловые встречи.</li>
-              <li><strong>Постпродакшн:</strong> монтаж отчётных, имиджевых и промо-роликов по техническому заданию заказчика.</li>
-              <li><strong>Контент для отделов:</strong> материалы для отдела рекламы, соцсетей, корпоративного портала и общих собраний.</li>
-              <li><strong>Командная работа:</strong> координация съёмочного процесса в команде операторов и с корреспондентами.</li>
-              <li><strong>Результат:</strong> стабильное обеспечение компании качественным видеоконтентом в сжатые сроки и творческая реализация проектов.</li>
-            </ul>
-          </article>
 
-          <article class="exp-card reveal">
-            <div class="exp-meta">
-              <span class="exp-period">2024 — настоящее время</span>
-              <span class="exp-badge">Полный цикл · Выездные проекты</span>
+            <div class="ss-info-card ss-exp-card">
+              <div class="ss-exp-head">
+                <div>
+                  <span class="ss-tag">2024 — настоящее время</span>
+                  <h3>Видеограф / Организатор творческой деятельности</h3>
+                  <p class="ss-exp-org">Российские Студенческие Отряды (РСО)</p>
+                </div>
+              </div>
+              <ul class="ss-doc-list">
+                <li><strong>Полный цикл продакшна:</strong> инициация проектов, написание сценарных планов, съёмка, монтаж, 2D-графика, цветокоррекция, звук.</li>
+                <li><strong>Организация:</strong> координация творческой группы и управление съёмочными процессами на мероприятиях.</li>
+                <li><strong>География проектов:</strong> работа в различных локациях, включая зарубежные поездки (Турецкая Республика).</li>
+                <li><strong>Разноформатный контент:</strong> отчётные фильмы, динамичные промо-ролики, репортажи и агитационные материалы.</li>
+              </ul>
             </div>
-            <h3 class="exp-role">Видеограф / Организатор творческой деятельности</h3>
-            <p class="exp-org">Российские Студенческие Отряды (РСО)</p>
-            <ul class="exp-list">
-              <li><strong>Полный цикл продакшна:</strong> инициация проектов, сценарные планы, съёмка, монтаж, 2D-графика, цветокоррекция и звук.</li>
-              <li><strong>Организация:</strong> координация творческой группы и управление съёмочными процессами на масштабных мероприятиях.</li>
-              <li><strong>География съёмок:</strong> работа на разноплановых площадках, включая зарубежные командировки (Турецкая Республика).</li>
-              <li><strong>Разноформатный контент:</strong> отчётные фильмы, динамичные промо-ролики, репортажи и агитационные кампании.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gear & Skills Section -->
-    <section class="section" id="gear">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">03 / АРСЕНАЛ И СТЕК</span>
-            <h2 class="section-title">Оборудование и навыки</h2>
           </div>
-          <p class="section-sub">
-            Выезжаю на съёмки со своим комплектом техники и закрываю постпродакшн под ключ.
+        </section>
+
+        <!-- Section: Gear -->
+        <section id="gear" class="doc-section">
+          <h2>
+            Собственное оборудование
+            <a class="header-anchor" href="#gear" aria-label="Скопировать ссылку на раздел Оборудование">#</a>
+          </h2>
+
+          <p>
+            Готов выезжать на съёмки со своим профессиональным комплектом техники:
           </p>
-        </div>
 
-        <div class="specs-layout">
-          <!-- Own Camera Rig -->
-          <div class="spec-panel rig-panel reveal">
-            <div class="panel-header">
-              <span class="hud-tag">CAMERA RIG</span>
-              <span class="hud-meta">OWN GEAR</span>
+          <div class="ss-grid-2">
+            <div class="ss-info-card is-best">
+              <span class="ss-tag is-best">Камера</span>
+              <h4>Panasonic Lumix S5 IIX</h4>
+              <p>Full Frame, 6K Video, 10-bit — надёжная кинокартинка и стабильная работа на длинных мероприятиях.</p>
             </div>
-            <h3 class="panel-title">Собственное оборудование</h3>
-            <div class="gear-list">
-              <div class="gear-item">
-                <span class="gear-label">КАМЕРА</span>
-                <span class="gear-value">Panasonic Lumix S5 IIX</span>
-                <span class="gear-sub">Full Frame · 6K Video · 10-bit</span>
-              </div>
-              <div class="gear-item">
-                <span class="gear-label">ОПТИКА</span>
-                <span class="gear-value">Sigma 24-70mm f/2.8 DG DN II Art</span>
-                <span class="gear-sub">L-mount · Универсальный кинозум</span>
-              </div>
-              <div class="gear-item">
-                <span class="gear-label">СВЕТ</span>
-                <span class="gear-value">Ulanzi UA20, L023</span>
-                <span class="gear-sub">Мобильный свет для интервью и выездов</span>
-              </div>
-              <div class="gear-item">
-                <span class="gear-label">ЗВУК</span>
-                <span class="gear-value">Петличные радиосистемы</span>
-                <span class="gear-sub">Чистая запись речи и интервью на площадке</span>
-              </div>
-              <div class="gear-item gear-item-wide">
-                <span class="gear-label">ДОПОЛНИТЕЛЬНЫЙ ОПЫТ</span>
-                <span class="gear-sub">Камеры Canon, Fujifilm, Sony · Аналоговые микшерные пульты · Работа со стабилизаторами</span>
-              </div>
+            <div class="ss-info-card">
+              <span class="ss-tag">Объектив</span>
+              <h4>Sigma 24–70mm f/2.8 DG DN II Art</h4>
+              <p>L-mount, постоянная светосила f/2.8 — закрывает и общие планы, и портретные интервью.</p>
+            </div>
+            <div class="ss-info-card">
+              <span class="ss-tag">Свет</span>
+              <h4>Ulanzi UA20, L023</h4>
+              <p>Компактный мобильный свет для интервью, репортажей и выездных локаций.</p>
+            </div>
+            <div class="ss-info-card">
+              <span class="ss-tag">Звук</span>
+              <h4>Петличные системы</h4>
+              <p>Чистая запись речи и интервью на площадке без привязки к студии.</p>
             </div>
           </div>
 
-          <!-- Technical Skills -->
-          <div class="spec-panel skills-panel reveal">
-            <div class="panel-header">
-              <span class="hud-tag">POST &amp; PRODUCTION</span>
-              <span class="hud-meta">PIPELINE</span>
-            </div>
-            <h3 class="panel-title">Технические навыки</h3>
-            <div class="skills-list">
-              <div class="skill-row">
-                <div class="skill-name">Видеомонтаж</div>
-                <div class="skill-desc"><strong>DaVinci Resolve</strong> (основной инструмент), Adobe Premiere Pro</div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-name">Цветокоррекция</div>
-                <div class="skill-desc">Primary &amp; Secondary Color Grading, работа с LUTs, сведение камер</div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-name">2D-графика</div>
-                <div class="skill-desc">Титры, плашки, нижние трети (Lower Thirds), базовый моушн</div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-name">Звук</div>
-                <div class="skill-desc">Сведение, чистка шума, саунд-дизайн, работа с петличными системами</div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-name">Съёмка</div>
-                <div class="skill-desc">Постановка света, композиция кадра, динамичная работа со стедикамом</div>
-              </div>
-              <div class="skill-row">
-                <div class="skill-name">Фото</div>
-                <div class="skill-desc">Adobe Photoshop — базовая обработка, ретушь, обложки</div>
-              </div>
-            </div>
+          <details class="details">
+            <summary>Дополнительный опыт с другой техникой</summary>
+            <p>
+              Уверенно работаю с камерами <strong>Canon, Fujifilm, Sony</strong>, электронными стабилизаторами (стедикамами) и аналоговыми микшерными пультами на живых площадках.
+            </p>
+          </details>
+        </section>
 
-            <div class="qualities-chips">
-              <span>Креативность</span>
-              <span>Соблюдение дедлайнов</span>
-              <span>Стрессоустойчивость на live-съёмках</span>
-              <span>Контакт с героями</span>
-              <span>Быстрая обучаемость</span>
-            </div>
+        <!-- Section: Skills -->
+        <section id="skills" class="doc-section">
+          <h2>
+            Технические навыки и личные качества
+            <a class="header-anchor" href="#skills" aria-label="Скопировать ссылку на раздел Навыки">#</a>
+          </h2>
+
+          <ul class="ss-doc-list">
+            <li><strong>Видеомонтаж:</strong> DaVinci Resolve (основной инструмент), Adobe Premiere Pro.</li>
+            <li><strong>Цветокоррекция:</strong> Primary &amp; Secondary Color Grading, работа с LUTs.</li>
+            <li><strong>Графика:</strong> создание 2D-графики, титров, нижних третей (Lower Thirds).</li>
+            <li><strong>Звук:</strong> сведение, чистка шума, саунд-дизайн, работа с петличными системами.</li>
+            <li><strong>Съёмка:</strong> работа со светом, композиция кадра, работа со стабилизаторами.</li>
+            <li><strong>Фото:</strong> Adobe Photoshop (базовая обработка, ретушь).</li>
+          </ul>
+
+          <div class="ss-chips">
+            <span class="ss-tag">Креативность</span>
+            <span class="ss-tag">Соблюдение дедлайнов</span>
+            <span class="ss-tag">Коммуникабельность</span>
+            <span class="ss-tag">Быстрая обучаемость</span>
+            <span class="ss-tag">Стрессоустойчивость на live-съёмках</span>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- Contacts Section -->
-    <section class="section contacts-section" id="contacts">
-      <div class="container">
-        <div class="contacts-box reveal">
-          <div class="contacts-copy">
-            <span class="eyebrow">04 / КОНТАКТЫ</span>
-            <h2 class="contacts-title">Обсудим ваш проект или вакансию?</h2>
-            <p class="contacts-text">
-              Открыт к постоянной работе в компании / продакшн-студии и проектным съёмкам. Базируюсь в Москве, готов к командировкам.
+        <!-- Section: Contacts -->
+        <section id="contacts" class="doc-section">
+          <h2>
+            Контакты
+            <a class="header-anchor" href="#contacts" aria-label="Скопировать ссылку на раздел Контакты">#</a>
+          </h2>
+
+          <div class="custom-block info">
+            <p class="custom-block-title">Открыт к предложениям</p>
+            <p>
+              Ищу позицию видеографа / видеомонтажёра в стабильной компании или продакшн-студии, а также открыт к проектным съёмкам. <strong>Москва · Готов к командировкам.</strong>
             </p>
           </div>
 
-          <div class="contacts-actions">
-            <a href="https://t.me/sad_yuha" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-primary">
-              <span class="contact-kicker">БЫСТРЫЙ ОТВЕТ</span>
-              <span class="contact-main">Telegram @sad_yuha</span>
-              <span class="contact-arrow" aria-hidden="true">↗</span>
+          <div class="ss-grid-3">
+            <a href="https://t.me/sad_yuha" target="_blank" rel="noopener noreferrer" class="ss-info-card is-best ss-contact-card">
+              <span class="ss-tag is-best">Быстрый ответ</span>
+              <h4>Telegram</h4>
+              <p>@sad_yuha ↗</p>
             </a>
 
-            <div class="contact-card">
-              <span class="contact-kicker">ТЕЛЕФОН</span>
-              <a href="tel:+79895029057" class="contact-main">+7 (989) 502-90-57</a>
-              <button type="button" class="copy-btn" data-copy="+79895029057" aria-label="Скопировать телефон">Копировать</button>
+            <div class="ss-info-card ss-contact-card">
+              <span class="ss-tag">Телефон</span>
+              <h4><a href="tel:+79895029057">+7 (989) 502-90-57</a></h4>
+              <button type="button" class="ss-copy-link" data-copy="+79895029057">Скопировать номер</button>
             </div>
 
-            <div class="contact-card">
-              <span class="contact-kicker">EMAIL</span>
-              <a href="mailto:udaniil126@gmail.com" class="contact-main">udaniil126@gmail.com</a>
-              <button type="button" class="copy-btn" data-copy="udaniil126@gmail.com" aria-label="Скопировать email">Копировать</button>
+            <div class="ss-info-card ss-contact-card">
+              <span class="ss-tag">Email</span>
+              <h4><a href="mailto:udaniil126@gmail.com">udaniil126@gmail.com</a></h4>
+              <button type="button" class="ss-copy-link" data-copy="udaniil126@gmail.com">Скопировать почту</button>
             </div>
           </div>
-        </div>
+        </section>
+
+        <footer class="vp-doc-footer">
+          <span>© <span id="yearNow">2026</span> Даниил Ющенко</span>
+          <span>Москва · Видеограф и видеомонтажёр</span>
+        </footer>
+      </article>
+    </main>
+
+    <!-- Right Sticky Outline ("На этой странице") -->
+    <aside class="vp-aside" aria-label="На этой странице">
+      <div class="vp-aside-inner">
+        <div class="vp-aside-title">На этой странице</div>
+        <nav class="vp-outline-list" id="desktopOutline">
+          <a href="#about" class="vp-outline-link active" data-section="about">Обо мне и шоурил</a>
+          <a href="#works" class="vp-outline-link" data-section="works">Портфолио работ</a>
+          <a href="#shorts" class="vp-outline-link" data-section="shorts">Вертикальные ролики</a>
+          <a href="#experience" class="vp-outline-link" data-section="experience">Опыт работы</a>
+          <a href="#gear" class="vp-outline-link" data-section="gear">Оборудование</a>
+          <a href="#skills" class="vp-outline-link" data-section="skills">Навыки и стек</a>
+          <a href="#contacts" class="vp-outline-link" data-section="contacts">Контакты</a>
+        </nav>
       </div>
-    </section>
-  </main>
+    </aside>
+  </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© <span id="yearNow">2026</span> Даниил Ющенко · Видеограф и видеомонтажёр</span>
-      <span>Москва · Готов к командировкам</span>
-    </div>
-  </footer>
-
-  <!-- Cinema Video Modal -->
+  <!-- Video Preview Modal -->
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-dialog">
       <div class="modal-top">
         <div class="modal-info">
-          <span class="modal-cat" id="modalCategory"></span>
+          <span class="ss-tag is-best" id="modalCategory"></span>
           <h3 class="modal-title" id="modalTitle"></h3>
         </div>
-        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть видео">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -367,7 +413,7 @@
           id="modalIframe"
           src=""
           title="Видеоплеер"
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowfullscreen
           hidden
         ></iframe>
@@ -375,26 +421,26 @@
           <img src="" alt="" id="modalPosterImg" />
           <div class="modal-poster-scrim"></div>
           <div class="modal-poster-cta">
-            <div class="play-ring">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            <div class="ss-reel-play ss-reel-play-lg" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
             </div>
-            <span class="modal-poster-btn" id="modalPosterBtnText">Смотреть видео ↗</span>
+            <span class="modal-poster-btn" id="modalPosterBtnText">Открыть видео ↗</span>
           </div>
         </a>
       </div>
 
       <div class="modal-bottom">
         <p class="modal-desc" id="modalDesc"></p>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-accent" id="modalExternalLink">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="ss-cta-btn" id="modalExternalLink">
           <span>Открыть оригинал</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <!-- Toast (suplaka-faq style) -->
+  <div class="ss-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
