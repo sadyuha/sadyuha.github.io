@@ -160,15 +160,112 @@ img {
   letter-spacing: -0.01em;
 }
 
-.vp-brand-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--ss-cta-bg);
-  color: var(--ss-cta-text);
-  display: inline-grid;
-  place-items: center;
-  padding-left: 2px;
+.vp-brand-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--vp-c-brand-1);
+  flex-shrink: 0;
+}
+
+.doc-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.doc-profile-header h1 {
+  margin: 0;
+}
+
+.doc-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid var(--vp-c-border);
+  flex-shrink: 0;
+}
+
+/* Pricing table & cards */
+.ss-price-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ss-price-val {
+  font-family: var(--vp-font-family-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ss-accent-text);
+}
+
+.ss-price-table {
+  margin-top: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--vp-c-border);
+  background: var(--ss-surface);
+  overflow: hidden;
+}
+
+.ss-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.ss-price-row:last-child {
+  border-bottom: none;
+}
+
+.ss-price-row strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--vp-c-text-1);
+}
+
+.ss-price-row > div > span {
+  display: block;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  margin-top: 2px;
+}
+
+.ss-price-pill {
+  flex-shrink: 0;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--ss-accent-text);
+}
+
+.ss-price-pill.ss-price-muted {
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-base);
+  font-size: 12.5px;
+}
+
+@media (max-width: 680px) {
+  .doc-profile-header {
+    align-items: flex-start;
+  }
+
+  .ss-price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }
 
 .vp-nav-content {
