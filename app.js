@@ -15,10 +15,16 @@
   const modalDesc = document.getElementById('modalDesc');
   const modalExternalLink = document.getElementById('modalExternalLink');
 
-  const openShowreelBtn = document.getElementById('openShowreelBtn');
-  const showreelCardBtn = document.getElementById('showreelCardBtn');
-  const burgerBtn = document.getElementById('burgerBtn');
-  const mobileNav = document.getElementById('mobileNav');
+  const openShowreelCard = document.getElementById('openShowreelCard');
+  const showreelBannerBtn = document.getElementById('showreelBannerBtn');
+  const sidebarShowreelBtn = document.getElementById('sidebarShowreelBtn');
+
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const sidebar = document.getElementById('sidebar');
+  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+  const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+  const outlineToggleBtn = document.getElementById('outlineToggleBtn');
+  const outlinePopover = document.getElementById('outlinePopover');
   const toastEl = document.getElementById('toast');
 
   let activeCategory = 'all';
@@ -29,6 +35,62 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+
+  // Toast helper
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2000);
+  }
+
+  // Theme switcher (Dark / Light)
+  themeToggleBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try {
+      localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+    } catch {}
+  });
+
+  // Mobile sidebar drawer & outline dropdown
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    sidebarBackdrop.hidden = true;
+    sidebarToggleBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeOutline() {
+    outlinePopover.hidden = true;
+    outlineToggleBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  sidebarToggleBtn.addEventListener('click', () => {
+    closeOutline();
+    const isOpen = sidebar.classList.toggle('open');
+    sidebarBackdrop.hidden = !isOpen;
+    sidebarToggleBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  sidebarBackdrop.addEventListener('click', closeSidebar);
+
+  outlineToggleBtn.addEventListener('click', () => {
+    closeSidebar();
+    const willOpen = outlinePopover.hidden;
+    outlinePopover.hidden = !willOpen;
+    outlineToggleBtn.setAttribute('aria-expanded', String(willOpen));
+  });
+
+  outlinePopover.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeOutline);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!outlinePopover.hidden && !e.target.closest('.vp-outline-dropdown-wrap')) {
+      closeOutline();
+    }
+  });
 
   // Render category filters
   function renderFilters() {
@@ -41,18 +103,37 @@
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `filter-btn${cat.id === activeCategory ? ' active' : ''}`;
+      btn.className = `ss-filter-btn${cat.id === activeCategory ? ' active' : ''}`;
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', String(cat.id === activeCategory));
-      btn.innerHTML = `<span>${cat.label}</span><span class="filter-count">${count}</span>`;
-      btn.addEventListener('click', () => {
-        activeCategory = cat.id;
-        renderFilters();
-        renderProjects();
-      });
+      btn.innerHTML = `<span>${cat.label}</span><span class="ss-filter-count">${count}</span>`;
+      btn.addEventListener('click', () => selectCategory(cat.id));
       filterBar.appendChild(btn);
     });
+
+    // Sync sidebar filter active state
+    document.querySelectorAll('.vp-sidebar-filter').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.filter === activeCategory);
+    });
   }
+
+  function selectCategory(catId, shouldScroll = false) {
+    activeCategory = catId;
+    renderFilters();
+    renderProjects();
+    if (shouldScroll) {
+      closeSidebar();
+      document.getElementById('works').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.querySelectorAll('.vp-sidebar-filter').forEach((btn) => {
+    btn.addEventListener('click', () => selectCategory(btn.dataset.filter, true));
+  });
+
+  sidebar.querySelectorAll('a.vp-sidebar-link').forEach((link) => {
+    link.addEventListener('click', closeSidebar);
+  });
 
   // Render portfolio project cards
   function renderProjects() {
@@ -65,26 +146,22 @@
     items.forEach((project) => {
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = 'project-card';
+      card.className = 'ss-work-card';
       card.setAttribute('aria-label', `Смотреть видео: ${project.title}`);
       card.innerHTML = `
-        <div class="card-thumb">
+        <div class="ss-work-thumb">
           <img src="${project.thumb}" alt="${project.title}" loading="lazy" />
-          <div class="card-thumb-overlay">
-            <div class="card-play-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-            </div>
-          </div>
-          <span class="card-badge">${project.categoryLabel}</span>
-          <span class="card-platform">${project.platform}</span>
+          <span class="ss-work-play-badge" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </span>
         </div>
-        <div class="card-body">
-          <h3 class="card-title">${project.title}</h3>
-          <p class="card-desc">${project.description}</p>
-          <div class="card-meta-row">
-            <span>${project.software}</span>
-            <span class="watch-label">Смотреть ▸</span>
+        <div class="ss-work-body">
+          <div class="ss-work-meta-top">
+            <span class="ss-tag">${project.categoryLabel}</span>
+            <span class="ss-work-platform">${project.platform}</span>
           </div>
+          <h3 class="ss-work-title">${project.title}</h3>
+          <p class="ss-work-desc">${project.description}</p>
         </div>
       `;
       card.addEventListener('click', () => openModal(project));
@@ -100,20 +177,12 @@
       link.href = item.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.className = 'reel-card';
+      link.className = 'ss-info-card ss-short-card';
       link.innerHTML = `
-        <div class="reel-top">
-          <span class="reel-tag">${item.platform}</span>
-          <span>9:16</span>
-        </div>
-        <div>
-          <h4 class="reel-title">${item.title}</h4>
-          <p class="reel-sub">${item.subtitle}</p>
-        </div>
-        <div class="reel-foot">
-          <span>Открыть ролик</span>
-          <span>↗</span>
-        </div>
+        <div><span class="ss-tag">${item.platform} · 9:16</span></div>
+        <h4>${item.title}</h4>
+        <p>${item.subtitle}</p>
+        <span class="ss-short-foot">Открыть ролик ↗</span>
       `;
       reelsGrid.appendChild(link);
     });
@@ -121,7 +190,7 @@
 
   // Modal controls
   function openModal(item) {
-    modalCategory.textContent = item.categoryLabel || item.category || 'ВИДЕО';
+    modalCategory.textContent = item.categoryLabel || item.category || 'Видео';
     modalTitle.textContent = item.title;
     modalDesc.textContent = item.description || '';
     modalExternalLink.href = item.externalUrl;
@@ -155,42 +224,33 @@
     modalPosterLaunch.hidden = true;
   }
 
-  openShowreelBtn.addEventListener('click', () => openModal(SHOWREEL));
-  showreelCardBtn.addEventListener('click', () => openModal(SHOWREEL));
+  [openShowreelCard, showreelBannerBtn, sidebarShowreelBtn].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('click', () => {
+      closeSidebar();
+      openModal(SHOWREEL);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(SHOWREEL);
+      }
+    });
+  });
+
   modalCloseBtn.addEventListener('click', closeModal);
   modalBackdrop.addEventListener('click', closeModal);
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) {
-      closeModal();
+    if (e.key === 'Escape') {
+      if (!modal.hidden) closeModal();
+      closeSidebar();
+      closeOutline();
     }
   });
 
-  // Mobile menu
-  burgerBtn.addEventListener('click', () => {
-    const expanded = burgerBtn.getAttribute('aria-expanded') === 'true';
-    burgerBtn.setAttribute('aria-expanded', String(!expanded));
-    mobileNav.hidden = expanded;
-  });
-
-  mobileNav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      burgerBtn.setAttribute('aria-expanded', 'false');
-      mobileNav.hidden = true;
-    });
-  });
-
-  // Copy buttons
-  function showToast(message) {
-    toastEl.textContent = message;
-    toastEl.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 2400);
-  }
-
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
+  // Copy buttons (phone / email)
+  document.querySelectorAll('.ss-copy-link').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const value = btn.getAttribute('data-copy');
       try {
@@ -202,23 +262,36 @@
     });
   });
 
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  // Anchor link copy toast (exact suplaka-faq behavior)
+  document.querySelectorAll('a.header-anchor').forEach((anchor) => {
+    anchor.addEventListener('click', async () => {
+      const url = new URL(anchor.getAttribute('href'), window.location.href).toString();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Ссылка на раздел скопирована');
+      } catch {}
+    });
+  });
+
+  // Active section highlight in Right Outline & Left Sidebar
+  const sections = document.querySelectorAll('section.doc-section[id]');
+  const outlineLinks = document.querySelectorAll('.vp-outline-link');
+  const sidebarSectionLinks = document.querySelectorAll('a.vp-sidebar-link[data-section]');
+
+  if ('IntersectionObserver' in window && sections.length) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+            const id = entry.target.id;
+            outlineLinks.forEach((l) => l.classList.toggle('active', l.dataset.section === id));
+            sidebarSectionLinks.forEach((l) => l.classList.toggle('active', l.dataset.section === id));
           }
         });
       },
-      { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
+      { rootMargin: '-18% 0px -70% 0px', threshold: 0 }
     );
-    revealEls.forEach((el) => observer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
+    sections.forEach((s) => observer.observe(s));
   }
 
   // Initial render
